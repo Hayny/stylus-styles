@@ -1,0 +1,596 @@
+/* ==UserStyle==
+@name Marginalia Search Catppuccin-like
+@namespace https://github.com/hayny 
+@version 2026.1.0
+@author hayny
+
+@var select accentColor "Accent Color" {
+    "Love": "#eb6f92",
+    "Pine": "#31748f",
+    "Purple": "#7869c4",
+    "Blue": "#5286b1",
+    "Teal": "#4f9e6b",
+    "Green": "#92bc5e",
+    "Gold": "#e2ad63",
+    "Orange": "#d3764b",
+    "Peach": "#da7272"
+}
+@var checkbox indicOn "Enable Match Indicator" 0
+==/UserStyle== */
+
+@-moz-document url-prefix("https://marginalia-search.com/") {
+    @import url('https://fonts.googleapis.com/css2?family=Oldenburg&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Momo+Trust+Sans:wght@200..800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap');
+
+    .oldenburg-regular {
+      font-family: "Oldenburg", serif;
+      font-weight: 400;
+      font-style: normal;
+    }
+    .momo-trust-sans-regular { 
+      font-family: "Momo Trust Sans", sans-serif;
+      font-optical-sizing: auto;
+      font-weight: 200;
+      font-style: normal;
+    }
+    .dela-gothic-one-regular {
+      font-family: "Dela Gothic One", sans-serif;
+      font-weight: 400;
+      font-style: normal;
+    }
+
+    :root{ /*Rosé Pine*/
+        --darkest: #0d0b1a;
+        --base: #191724;
+        --surface: #1f1d2e;
+        --surface2: #1b1927;
+        --overlay2: #222033;
+        --overlay: #26233a;
+        --overlay1: #36324f;
+        --muted: #6e6a86;
+        --subtle: #908caa;
+        --text: #e0def4;
+
+        --love: #eb6f92;
+        --gold: #f6c177;
+        --pine: #31748f;
+        --foam: #9ccfd8;
+        --iris: #c4a7e7;
+        
+        --radius: 10px;
+        --body-text: 'Momo Trust Sans';
+        --accent: var(--accentColor);
+    }
+
+    /*---------Text----------*/
+    /*Global Text*/
+    * {
+        color: var(--text);
+    }
+
+    .dark\:text-white{ 
+        color: var(--text);
+    }
+    .dark\:text-blue-200{ /*Hyperlink*/
+        color: var(--foam);
+    }
+    .dark\:text-blue-200:hover{
+        color:var(--accent);
+    }
+
+    .font-sans{
+        font-family: var(--body-text);
+    }
+    .font-serif{
+        font-family: 'Oldenburg';
+    }
+    /*---*/
+    h1{
+        font-family: "Oldenburg";
+        color: var(--text);
+    }
+
+    /*-----------------------*/
+    [stroke-width="2"][stroke="#444"]{
+        stroke: var(--accent);
+    }
+    circle{ /*Match Indicator*/
+        stroke: var(--darkest);
+        stroke-width: 4.5px;
+    }
+
+
+
+    .dark\:bg-margeblue{ /*Report Button*/
+        background-color: var(--accent);
+    }
+    .dark\:text-gray-200{
+        color: var(--text);
+    }
+    .bg-gray-700{/*Complaints Columns*/
+        background-color: transparent;
+    }
+
+    .outline-1{
+        color: var(--accent)
+    }
+
+    .bg-margeblue { /*Header Background*/
+        background-color: var(--base);
+    }
+
+    .dark\:bg-gray-800{ /*Cards bg*/
+        background-color: var(--surface);
+        border: none;
+        border-radius: var(--radius);
+    }
+
+    .px-2{ /*Nav Tabs*/
+        background-color: var(--surface2);
+        border-top-left-radius: var(--radius);
+        border-top-right-radius: var(--radius);
+        margin-top: 5px;
+        border-width: 1px 1px 0px 1px;
+        border-color: var(--surface);
+        color: var(--muted);
+    }
+    .has-\[\:checked\]\:underline:has(:checked){/*Tab Selected*/
+        background-color: var(--surface);
+        border-color: var(--overlay);
+        text-decoration: none;
+        color: var(--text);
+    }
+    .hover\:text-blue-200:hover{
+        color: var(--accent);
+    }
+
+    .shadow-md{
+        box-shadow: none;
+    }
+
+    /*---------Header----------*/
+
+    .border-b{ /*Header Container*/
+        background-color: var(--surface);
+        border: none;
+        border-radius: 0;
+    }
+    .py-2 > .items-center{ /*Header Content*/
+        display: flex;
+        justify-content: center;
+    }
+    .mr-8 { /*Site Title*/
+        font-family: "Oldenburg";
+        position: relative;
+        left:4px; 
+    }
+    .sm\:block{ /*Site Title Block*/
+        margin: 0px 0px;
+        width: 13rem;
+        padding: 0px;
+    }
+    .w-full.p-2{ /*Search Block*/
+        width: 100%;
+        display: flex;
+        justify-content: space-evenly;
+    }
+    .max-w-2xl{ /*Search Bar Block*/
+        max-width:100%;
+    }
+    .dark\:bg-black { /*Search Bar*/
+        background-color: var(--base);
+        border-radius: var(--radius);
+        border-color: var(--overlay);
+    }
+    .dark\:bg-black::placeholder{/*Search Bar Text*/
+        color: var(--muted);
+    }
+    .dark\:bg-black:focus { /*Searchbar: Selected*/
+        outline: 1px solid var(--accent);
+        color: var(--text);
+    }
+    .ml-2{ /*Search Button*/
+        background-color: var(--accent);
+        border-radius: var(--radius);
+        border-width: 1px;
+        border-color: var(--overlay);
+        background-clip: padding-box;
+    }
+    .py-2 > .items-center > .grow{
+        width: 19.4rem;
+    }
+    /*-----------------------*/
+
+    .dark\:bg-gray-900{ /*Body bg*/
+        background-color: var(--overlay);
+    }
+
+    .p-5{
+        background-color: var(--overlay);
+    }
+    .p-5 > .space-y-4.flex-col{ /*Info Cards*/
+        background-color: var(--base);
+        border-radius: var(--radius);
+        padding: 10px 15px 20px 15px;
+        margin: 0px 4px;
+    }
+    .p-5 > .space-y-4.flex-col > *:not(.text-base){
+        color: var(--subtle);
+    }
+    .max-w-7xl{/*Random Card*/
+        max-width: 1400px;
+        padding: 0px 10px;
+    }
+    .max-w-7xl> .overflow-hidden > .place-items-middle {
+        padding: 0px 10px;
+    }
+    .max-w-7xl> .overflow-hidden > .dark\:text-gray-100{
+        color: var(--subtle);
+        padding: 0px 15px;
+    }
+    .dark\:text-gray-100{
+        color: var(--text)
+    }
+
+    /*-------Search Results-------*/
+    .p-4{ /*Cards*/
+        background-color:var(--surface);
+        border-radius: var(--radius);
+    }
+    .mr-4{ /*Search Result Title*/
+        font-family: var(--body-text);
+    }
+    .mt-2{ /*Result Text*/
+        color: var(--subtle);
+        font-size: 13px;
+        padding-left: 5px;
+        padding-right: 5px;
+    }
+    
+    
+    .flex-0 > svg{/*Result Icon*/
+        --icon-size: 2em;
+        transform: scale(1.2);
+        clip-path: circle(12px at center);
+        position: relative;
+        top: -12px;
+    }
+    /*Match indicator bypass*/
+    @container style(--indicOn: 1){
+        .flex-0 > svg{
+            clip-path: none;
+        }
+    }
+
+    .p-1{ /*Other Suggestions Title*/
+        border-radius: 1em;
+        padding-left: 15px;
+    }
+    .dark\:bg-purple-950{ /*Wiki*/
+        background-color: var(--pine);
+    }
+    .dark\:bg-green-950{ /*Forum*/
+        background-color: var(--iris);
+        color: var(--base);
+    }
+    .-indent-4{ /*Suggestions*/
+        margin-left: 2.5%;
+        color: var(--subtle);
+        position: relative;
+        z-index: 10;
+    }
+    .-indent-4::before{ /*Sugg. Background*/
+        content: "";
+        display: inline-block;
+        width: 101%;
+        left: -1.8%;
+        top: -35%;
+        height: 37px;
+        background-color: var(--surface2);
+        border-radius: var(--radius);
+        position: absolute;
+        z-index: -10;
+        border-top-right-radius: 1px;
+        border-top-left-radius: 1px;
+    }
+
+    .px-1{ /*Tag Badge*/
+        padding: 3px 10px;
+        padding-top: 6px;
+        border-radius: var(--radius);
+        border: none;
+        font-family: var(--body-text);
+        font-size: 13px;
+        background-color: var(--overlay);
+    }
+    .dark\:text-blue-400{ /*Tag Blue*/
+        color: var(--foam);
+    }
+    .dark\:text-yellow-400{ /*Tag Yellow*/
+        color: var(--gold);
+    }
+
+    /*-------Sidebar Nav-------*/
+    .p-2{ /*Nav Box*/
+        padding-right: 15px;
+        padding-left: 15px;
+    }
+
+    .dark\:has-\[\:checked\]\:bg-gray-950{ /*Nav Button*/
+        border-radius: var(--radius);
+        border: none;
+    }
+    .dark\:has-\[\:checked\]\:bg-gray-950:has(:checked){
+        background-color: var(--accent);
+    }
+    .dark\:has-\[\:checked\]\:bg-gray-950:hover{
+        background-color: var(--base);
+
+    }
+
+    .dark\:border-gray-800{ /*Nav Separator*/
+        border: none;
+    }
+    /*-------------------------*/
+
+
+    /*------------Sites-------------*/
+    .text-white{
+        color: var(--text);
+    }
+    .mx-auto.gap-4{/*Main Card*/
+        margin-top: 20px;
+    }
+    .md\:my-4{/*Main Body*/
+        border: none;
+    }
+    .bg-margeblue.p-2{/*Headers*/
+        border-radius: var(--radius);
+    }
+    tr > .px-2{/*Domains Titles*/
+        border-radius: var(--radius);
+        font-family: Oldenburg;
+        text-align: center;
+    }
+    .dark\:hover\:bg-gray-700:hover{/*Titles Hover*/
+        background-color: transparent;
+    }
+    .bg-white > .hover\:bg-gray-50{/*Domains*/
+        border-radius:50px;
+        border-style: none;
+        width: 10%;
+    }
+    .bg-white > .hover\:bg-gray-50:hover{/*Domains Hover*/
+        background-color: transparent;
+    }
+    /*-------------------------*/
+
+    /*------------Explore-------------*/
+    .max-w-\[1400px\].gap-1 > .space-y-4{/*Info*/
+        margin-top: 30px;
+        height: 45px;
+        padding-top: 10px;
+        color: var(--muted);
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+    .max-w-\[1400px\] > .sm\:p-4{/*Content*/
+        margin-top:0px;
+    }
+    .focus\:hue-rotate-90 > img{
+        border-radius: var(--radius);
+    }
+    .grid-cols-1 > .dark\:border-gray-600{
+        background-color: transparent;
+    }
+
+    /*-------------------------*/
+
+    /*------------Site Info-------------*/
+    .p-2\.5{/*Site Name*/
+        font-family: Oldenburg;
+        font-size: 16px;
+    }
+
+    /*---Tabs---*/
+    .dark\:bg-gray-600{/*Tabs Top*/
+        background-color: var(--base);
+        border: none;
+    }
+    .dark\:bg-gray-700{/*Tabs Bottom*/
+        background-color: var(--surface);
+        margin-bottom: 20px;
+    }
+    .space-x-2 > .font-sm{/*Indexation*/
+        padding: 5px 12px;
+        font-family: Oldenburg;
+        font-size: 15px;
+        border-radius: var(--radius);
+        background-color: var(--base);
+    }
+    .md\:px-4{/*Top Tabs*/
+        padding-top: 3px;
+    }
+    .dark\:has-\[\:checked\]\:bg-slate-800:has(:checked){/*Selected Top*/
+        background-color: var(--surface);
+        border-color: var(--overlay);
+    }
+
+    /*TODO: Change colors for "Documents" and "Backlinks"*/
+
+    .px-5{/*Bottom Tabs*/
+        padding-top: 3px;
+        padding-left: 7%;
+    }
+    .gap-2 > .dark\:has-\[\:checked\]\:bg-slate-800:has(:checked){/*Selected Bottom*/
+        background-color: var(--overlay);
+        border-color: var(--overlay1);
+    }
+    .gap-2 > .py-1{/*Tabs Bottom*/
+        background-color: var(--overlay2);
+        border-color: var(--overlay);
+    }
+    .gap-2{/*Tabs Bottom Gap*/
+        gap: 0px;
+    }
+
+    .min-h-screen > .gap-1{/*Content*/
+        width: 100%;
+        gap: 1.3rem;
+    }
+
+    /*---Left Column---*/
+    .bg-margeblue.dark\:border-gray-600{ /*Title*/
+        padding: 0px 10px;
+    }
+
+    .mx-3 img{/*Image*/
+        border-radius: var(--radius);
+    }
+    .mx-3.p-2{/*Title Boxes*/
+        border-radius: var(--radius);
+    }
+    .p-2.bg-gray-100 > h2{/*Title Box Text*/
+        font-family: Oldenburg;
+    }
+    .dark\:text-gray-100 > span{/*Random Exploration*/
+        color: var(--muted);
+    }
+    .hover\:text-blue-800:hover{
+        color: var(--accent);
+    }
+    .ml-2:not(button){/*Pages Title*/
+        background-color:var(--overlay);
+        border-radius: 20px;
+        padding: 2px 15px 5px;
+        margin-bottom: 6px;
+    }
+    .ml-2 > a{
+        text-decoration: none;
+    }
+    .ml-6{/*Pages Text*/
+        font-size: 13px;
+    }
+    .mx-4{/*Domain Area*/
+        margin-left: 12px;
+        margin-right: 12px;
+        min-width: 50%;
+    }
+    .dark\:divide-gray-600 > :not([hidden]) ~ :not([hidden]){
+        border-color: var(--base);
+    }
+    /*Statistics*/
+    .dark\:text-gray-300{
+        color: var(--subtle);
+    }
+    .mx-5.text-xs{
+        color:var(--muted);
+    }
+
+    /*---Right Column---*/
+    .bg-margeblue > .text-md { /*Title*/
+        padding: 10px 5px;
+        margin-bottom: 0px;
+    }
+    .overflow-x-auto > .min-w-full > thead > .bg-gray-50{ /*Column Titles Box*/
+        margin-bottom: 10px;
+        position: relative;
+        padding: 0px 10px;
+        display: flex;
+        width: 100%;
+        justify-content: space-around;
+    }
+    .overflow-x-auto > .min-w-full > thead > .bg-gray-50 > *{ /*Column Titles*/
+        flex-grow: 0;
+    }
+    .overflow-x-auto > .min-w-full > thead > .bg-gray-50 > *:nth-child(1){/*-"Link"*/
+        flex-grow:0;
+    }
+    .overflow-x-auto > .min-w-full > thead > .bg-gray-50 > *:nth-child(2){/*-"Rank"*/
+        flex-grow:2;
+    }
+    .overflow-x-auto > .min-w-full > thead > .bg-gray-50 > *:nth-child(3){/*-"Domain"*/
+        flex-grow:6;
+    }
+    .overflow-x-auto > .min-w-full > thead > .bg-gray-50 > *:nth-child(4){/*-"Similarity"*/
+        flex-grow:0;
+    }
+
+    .overflow-x-auto.overflow-hidden > .divide-y > .bg-white{ /*Domains List*/
+        width: 96%;
+        display: table;
+        align-items: center;
+        position: relative;
+        margin-left: 2%;
+        margin-right: 2%;
+        margin-bottom: 2%
+    }
+    .overflow-x-auto.overflow-hidden > .divide-y > .bg-white > .hover\:bg-gray-50 > *:nth-child(1){/*Link*/
+        padding-left: 1.35rem;
+        padding-right: 1.35rem;
+    }
+    .overflow-x-auto.overflow-hidden > .divide-y > .bg-white > .hover\:bg-gray-50 > *:nth-child(2){/*Rank*/
+        padding: 0.75rem;
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+        display:flex;
+        align-items: center;
+    }
+    .dark\:text-yellow-200{/*Stars*/
+        color: var(--gold);
+        font-family: 'Dela Gothic One';
+        font-size:0.73rem;
+    }
+    .w-16{ /*Similarity*/
+        min-width: 5rem;
+        width: 100%
+    }
+    .dark\:bg-blue-400{
+        background-color: var(--accent);
+    }
+
+    /*---Documents*/
+    .grid > .bg-blue-100{
+        background-color: var(--pine)
+    }
+    .grid > .bg-blue-100.dark\:text-blue-200{
+        color: var(--text);
+        cursor: default;
+    }
+    .dark\:bg-gray-800 > .dark\:border-gray-600{
+        border-color: var(--base);
+    }
+    .dark\:text-gray-400{
+        color: var(--subtle);
+    }
+    .font-mono.text-lg{
+        font-family: Oldenburg;
+    }
+    .underline > .break-all{/*links*/
+        color: var(--foam);
+        text-decoration-line: none;
+    }
+    .underline > .break-all:hover{/*links*/
+        color: var(--accent);
+    }
+    .underline.hyphens-auto{
+        text-decoration-line: none;
+    }
+
+    /*---Backlinks*/
+    .p-2.font-medium.mt-2{
+        color: var(--text);
+        padding-bottom: 0px;
+        font-size: 16px;
+    }
+    .flex-row.place-items-baseline > .underline{
+        color: var(--text);
+        font-family: Oldenburg;
+        text-decoration: none;
+    }
+    .flex-row.place-items-baseline > .underline:hover{
+        color: var(--accent);
+    }
+    /*-------------------------*/
+}
